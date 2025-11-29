@@ -1,0 +1,43 @@
+{# Usa o layout principal do sistema (estrutura base, navbar, etc.) #}
+{% extends "layout.html" %}
+
+{# Início da área específica de conteúdo da página #}
+{% block content %}
+
+{# Centraliza o formulário na tela usando Bootstrap #}
+<div class="row justify-content-center">
+    <div class="col-md-4">
+
+        {# Card estilizado que contém o formulário de login #}
+        <div class="card shadow">
+            <h3 class="text-center mb-3">Login</h3>
+
+            {# Formulário de login #}
+            <form method="POST">
+
+                {# Token CSRF gerado automaticamente pelo Flask-WTF para segurança #}
+                {{ form.hidden_tag() }}
+
+                {# Campo de nome de usuário #}
+                <div class="mb-3">
+                    {{ form.username.label(class="form-label") }}      {# Rótulo #}
+                    {{ form.username(class="form-control") }}          {# Input #}
+                </div>
+
+                {# Campo de senha #}
+                <div class="mb-3">
+                    {{ form.password.label(class="form-label") }}      {# Rótulo #}
+                    {{ form.password(class="form-control") }}          {# Input #}
+                </div>
+
+                {# Botão para enviar o formulário #}
+                <button class="btn btn-primary w-100 mt-2">Entrar</button>
+            </form>
+
+            
+        </div>
+    </div>
+</div>
+
+{# Fim do conteúdo da página #}
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+
+{% block title %}Funcionário{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">{{ funcionario and 'Editar' or 'Novo' }} Funcionário</h2>
+
+    <form method="POST" class="card p-4 shadow-sm">
+
+        {{ form.hidden_tag() }}
+
+        <div class="mb-3">
+            {{ form.nome.label(class="form-label") }}
+            {{ form.nome(class="form-control") }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.cargo.label(class="form-label") }}
+            {{ form.cargo(class="form-control") }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.salario.label(class="form-label") }}
+            {{ form.salario(class="form-control") }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.email.label(class="form-label") }}
+            {{ form.email(class="form-control") }}
+        </div>
+
+        <div class="mt-3">
+            {{ form.submit(class="btn btn-primary") }}
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

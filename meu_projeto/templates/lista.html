@@ -1,0 +1,63 @@
+{# Extende o layout principal do sistema (menu, header, estrutura base etc.) #}
+{% extends "layout.html" %}
+
+{# Início da área de conteúdo da página #}
+{% block content %}
+
+<h2 class="mb-3">Funcionários</h2>
+
+{# Botão que leva para a página de criação de um novo funcionário #}
+<a href="{{ url_for('web.novo_funcionario') }}" class="btn btn-primary mb-3">
+    + Novo Funcionário
+</a>
+
+{# Tabela responsável por exibir todos os funcionários cadastrados #}
+<table class="table table-striped table-bordered shadow">
+    <thead class="table-dark">
+        <tr>
+            <th>Nome</th>
+            <th>Cargo</th>
+            <th>Salário</th>
+            <th>Email</th>
+            <th style="width: 150px;">Ações</th>  {# Coluna das ações (editar e excluir) #}
+        </tr>
+    </thead>
+
+    <tbody>
+        {# Loop que percorre a lista "funcionarios" enviada pelo backend #}
+        {% for f in funcionarios %}
+        <tr>
+            <td>{{ f.nome }}</td>        {# Exibe o nome do funcionário #}
+            <td>{{ f.cargo }}</td>       {# Exibe o cargo #}
+            <td>R$ {{ "%.2f"|format(f.salario) }}</td>   {# Formata salário com 2 casas #}
+            <td>{{ f.email }}</td>       {# Exibe o email #}
+
+            <td>
+                {# Botão que leva para a tela de edição do funcionário #}
+                <a href="{{ url_for('web.editar_funcionario', id=f.id) }}" 
+                   class="btn btn-warning btn-sm">
+                    Editar
+                </a>
+
+                {# Formulário da ação de excluir (método POST por segurança) #}
+                <form action="{{ url_for('web.deletar_funcionario', id=f.id) }}"
+                 method="POST"
+                   style="display:inline;">
+
+                     <!-- Campo CSRF invisível -->
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                     <button class="btn btn-danger btn-sm"
+                         onclick="return confirm('Tem certeza que deseja excluir este funcionário?');">
+                         Excluir
+                    </button>
+                </form>
+
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{# Fim da área de conteúdo #}
+{% endblock %}
